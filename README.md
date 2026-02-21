@@ -1,0 +1,78 @@
+﻿# 🎓 Multilingual Campus Chatbot  
+
+## 📌 Problem Background  
+Campus offices handle hundreds of repetitive student queries every day — from **fee deadlines** and **scholarship forms** to **timetable changes**.  
+- Students often prefer asking these in **Hindi or regional languages**.  
+- Staff spend hours answering the same questions, leading to **queues and frustration**.  
+- Although answers already exist in **circulars, PDFs, and notices**, students seek **conversational guidance** instead of manual searching.  
+
+This creates communication gaps and inefficiency for both students and administrators.  
+
+---
+
+## 🎯 Project Goal  
+To build a **multilingual conversational assistant** that:  
+- Understands **Hindi, English, and at least three additional regional languages**.  
+- Provides **instant, accurate, and conversational responses** to FAQs.  
+- **Reduces staff workload** by deflecting repetitive inquiries.  
+- Is **student-maintainable** after the hackathon (no complex DevOps needed).  
+
+---
+
+## ✨ Key Features  
+- **🗣️ Multilingual Support**: Query handling in 5+ regional languages.  
+- **🤖 Intent Recognition**: Accurately detects student queries (e.g., "When is the last date for fees?").  
+- **🧠 Context Management**: Maintains conversation flow across multiple turns.  
+- **🙋 Human Fallback**: Escalates to a human staff member if confidence is low.  
+- **📜 Conversation Logs**: Stores daily interactions for review and continuous improvement.  
+- **🌐 Multi-Channel Integration**: Embed on the college website + integrate with WhatsApp/Telegram for wider reach.  
+- **🔐 Privacy & Accuracy**: Ensures student data security and fact-checked responses.  
+- **⚡ Easy Maintenance**: Student volunteers can update FAQs without deep technical expertise.  
+
+---
+
+## 🏗️ System Architecture  
+
+### **Frontend**
+- Built with **React + Tailwind CSS**.  
+- Provides a **student-friendly chat UI**.  
+- Separate **Admin Dashboard** for testing/validating chatbot responses before they go live.  
+
+### **Backend**
+- Implemented using **FastAPI** (Python).  
+- Provides APIs for chat requests, validation, and logging.  
+- Handles **conversation context** and session management.  
+
+### **AI & Retrieval Pipeline**
+- **LLM**: [Gemini Flash2.0](https://aistudio.google.com/) API for natural conversation and reasoning.  
+- **Embeddings**: [Ollama](https://ollama.ai/) local models generate vector embeddings for FAQs and documents.  
+- **Vector Database**: [ChromaDB](https://www.trychroma.com/) stores embeddings and powers **semantic search**.  
+- **Retrieval-Augmented Generation (RAG)**:  
+  - User query → embed → semantic search on Chroma → retrieve relevant context → pass to ChatGPT 4.1 → final answer.  
+
+### **Admin Workflow**
+1. Admin tests chatbot responses in a **staging mode**.  
+2. Each response shows **confidence score** and retrieved context.  
+3. Admin **approves or rejects** answers.  
+4. Only approved responses are deployed into **production dataset**.  
+
+---
+
+## 📐 High-Level Flow  
+
+```mermaid
+flowchart TD
+    A[Student Query] --> B[Frontend - React Chat UI]
+    B --> C[Backend - FastAPI API]
+    C --> D[Embed Query with Ollama]
+    D --> E[Search Context in Chroma Vector DB]
+    E --> F[LLM Response via Gemini Flash 2.0 + RAG Context]
+    F --> G[Send Answer Back to Student]
+    G --> H[Log Interaction for Review]
+
+    subgraph Admin Flow
+      I[Admin Dashboard] --> J[Test Chatbot Responses]
+      J --> K[Approve / Reject Answer]
+      K --> L[Push Approved Data into Production DB]
+    end
+
