@@ -1,1 +1,7 @@
 backend/core/.env
+
+# Local secrets (at any directory depth)
+.env
+.env.*
+!.env.example
+!.env.sample
